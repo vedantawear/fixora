@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Fixora — Booking Confirmed</title>
+  <meta name="description" content="Your service request has been received. Thank you for choosing Fixora." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-bg: #f8fafc;
+      --color-card: #ffffff;
+      --color-primary: #1b2a4a;
+      --color-accent: #2d7d9a;
+      --color-accent-light: #3a9bb8;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+      --color-success: #16a34a;
+      --color-success-bg: rgba(22, 163, 74, 0.10);
+      --color-whatsapp: #25D366;
+      --color-whatsapp-dark: #128C7E;
+      --radius-card: 24px;
+      --radius-input: 12px;
+      --shadow-card: 0 12px 40px rgba(0,0,0,0.08);
+      --shadow-card-hover: 0 16px 56px rgba(0,0,0,0.12);
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      margin: 0;
+    }
+    .container {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      animation: fadeSlideUp 0.6s ease-out forwards;
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    @keyframes fadeSlideUp { to { opacity: 1; transform: translateY(0); } }
+    .logo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      margin-bottom: 28px;
+      transition: transform 0.2s;
+    }
+    .logo-link:hover { transform: scale(1.02); }
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--color-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    .logo-text {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+    .success-card {
+      background: var(--color-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 36px 28px 32px;
+      transition: box-shadow var(--transition), transform 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .success-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--color-accent), var(--color-accent-light));
+    }
+    .success-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-2px);
+    }
+    .success-icon-wrapper { display: flex; justify-content: center; margin-bottom: 8px; }
+    .success-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      font-size: 48px;
+      animation: pulseCheck 1.2s ease-in-out infinite;
+      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.15);
+    }
+    @keyframes pulseCheck {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22,163,74,0.15); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 16px rgba(22,163,74,0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(22,163,74,0); }
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--color-success-bg);
+      color: var(--color-success);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 16px;
+      border-radius: 40px;
+      margin: 0 auto 12px;
+      border: 1px solid rgba(22,163,74,0.2);
+    }
+    .status-badge svg { width: 16px; height: 16px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+    .success-card h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-align: center;
+      margin-bottom: 4px;
+      letter-spacing: -0.3px;
+    }
+    .success-sub {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .trust-badges-mini {
+      display: flex;
+      justify-content: center;
+      gap: 16px 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      padding: 10px 0;
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .trust-badges-mini span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+    .trust-badges-mini svg { width: 16px; height: 16px; stroke: var(--color-accent); stroke-width: 2.5; fill: none; }
+    .booking-summary {
+      background: var(--color-bg);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row .label { color: var(--color-text-muted); font-weight: 500; }
+    .summary-row .value { font-weight: 600; color: var(--color-primary); text-align: right; max-width: 60%; word-break: break-word; }
+    .progress-timeline { margin: 20px 0 24px; padding: 0 4px; }
+    .progress-timeline .step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 0;
+      position: relative;
+    }
+    .progress-timeline .step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 34px;
+      width: 2px;
+      height: 16px;
+      background: var(--color-border);
+    }
+    .progress-timeline .step .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--color-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      transition: background 0.3s;
+    }
+    .progress-timeline .step.active .dot {
+      background: var(--color-accent);
+      animation: glowDot 1.5s ease-in-out infinite;
+    }
+    @keyframes glowDot {
+      0%,100% { box-shadow: 0 0 0 0 rgba(45,125,154,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(45,125,154,0); }
+    }
+    .progress-timeline .step .label {
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+    .progress-timeline .step.active .label {
+      color: var(--color-text);
+      font-weight: 600;
+    }
+    .phone-notice {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 12px 16px;
+      background: #f1f5f9;
+      border-radius: 12px;
+      border-left: 3px solid var(--color-accent);
+    }
+    .btn-primary {
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-input);
+      width: 100%;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      text-decoration: none;
+      font-family: inherit;
+    }
+    .btn-primary:hover {
+      background: var(--color-accent-light);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-whatsapp {
+      background: var(--color-whatsapp);
+      color: #fff;
+    }
+    .btn-whatsapp:hover {
+      background: var(--color-whatsapp-dark);
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .footer {
+      margin-top: 32px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+      padding-top: 16px;
+      width: 100%;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: color var(--transition);
+      font-family: inherit;
+    }
+    .footer-links button:hover { color: var(--color-accent); }
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(15,23,42,0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-content {
+      background: #fff;
+      border-radius: var(--radius-card);
+      max-width: 500px;
+      width: 100%;
+      padding: 28px 24px;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-content h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+    .modal-content p {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      margin-top: 8px;
+      background: var(--color-border);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .modal-close:hover { background: #cbd5e1; }
+    @media (max-width: 480px) {
+      .success-card { padding: 24px 16px; }
+      .success-card h1 { font-size: 24px; }
+      .summary-row { font-size: 13px; }
+      .btn-primary { font-size: 15px; min-height: 48px; }
+      .trust-badges-mini { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <a href="#" class="logo-link">
+    <div class="logo-icon">F</div>
+    <span class="logo-text">Fixora</span>
+  </a>
+  <div class="success-card">
+    <div class="success-icon-wrapper"><div class="success-icon">✓</div></div>
+    <div class="status-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      Request Accepted
+    </div>
+    <h1>Service Request Received!</h1>
+    <p class="success-sub">Your request has been successfully submitted. Our team will review and contact you.</p>
+    <div class="trust-badges-mini">
+      <span><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg> Verified Pro</span>
+      <span><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v1m0 1v1m0 1v1m0 1v1" /></svg> No Hidden Charges</span>
+      <span><svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg> Quick Response</span>
+    </div>
+    <div class="booking-summary" id="summaryContainer"></div>
+    <div class="progress-timeline">
+      <div class="step active"><div class="dot">1</div><span class="label">Request Received</span></div>
+      <div class="step"><div class="dot">2</div><span class="label">Checking Availability</span></div>
+      <div class="step"><div class="dot">3</div><span class="label">Professional Assigned</span></div>
+      <div class="step"><div class="dot">4</div><span class="label">Customer Contacted</span></div>
+    </div>
+    <div class="phone-notice">📞 Please keep your phone available. Our team may contact you to confirm details.</div>
+    <div class="actions">
+      <a href="index.html" class="btn-primary" id="backToFormBtn">← Back to Booking Form</a>
+      <!-- WhatsApp button with your number -->
+      <a href="#" class="btn-primary btn-whatsapp" id="whatsappBtn" target="_blank">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        📤 Send Booking to WhatsApp
+      </a>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-links">
+      <button id="privacyBtn">Privacy Policy</button>
+      <button id="termsBtn">Terms</button>
+    </div>
+    <p>© 2026 Fixora. All rights reserved.</p>
+  </footer>
+</div>
+<!-- Privacy & Terms Modals (same as before) -->
+<div class="modal-overlay" id="privacyModal"><div class="modal-content"><h3>Privacy Policy</h3><p>...</p><button class="modal-close" id="privacyClose">Close</button></div></div>
+<div class="modal-overlay" id="termsModal"><div class="modal-content"><h3>Terms of Service</h3><p>...</p><button class="modal-close" id="termsClose">Close</button></div></div>
+
+<script>
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const summary = document.getElementById('summaryContainer');
+    function getParam(k, fallback) { return params.get(k) ? decodeURIComponent(params.get(k)) : fallback; }
+    summary.innerHTML = `
+      <div class="summary-row"><span class="label">Booking ID</span><span class="value">${getParam('bookingId', 'FX-2026-7H3KQ')}</span></div>
+      <div class="summary-row"><span class="label">Service</span><span class="value">${getParam('service', 'AC Repair')}</span></div>
+      <div class="summary-row"><span class="label">Budget</span><span class="value">${getParam('budget', '₹5,000')}</span></div>
+      <div class="summary-row"><span class="label">Requested Date</span><span class="value">${getParam('date', '15 Aug 2026')}</span></div>
+      <div class="summary-row"><span class="label">Preferred Time</span><span class="value">${getParam('time', 'Morning')}</span></div>
+      <div class="summary-row"><span class="label">Customer</span><span class="value">${getParam('customer', 'Rahul Sharma')}</span></div>
+      <div class="summary-row"><span class="label">Area</span><span class="value">${getParam('area', 'Koramangala')}</span></div>
+    `;
+
+    // WhatsApp button: build message with all details
+    const waBtn = document.getElementById('whatsappBtn');
+    const phone = '6306128837'; // your number
+    waBtn.addEventListener('click', function(e) {
+      e.preventDefault();
+      // Gather all details from the summary
+      const rows = document.querySelectorAll('.summary-row');
+      let msg = '*New Booking Request*%0A%0A';
+      rows.forEach(row => {
+        const label = row.querySelector('.label').textContent;
+        const value = row.querySelector('.value').textContent;
+        msg += `*${label}:* ${value}%0A`;
+      });
+      // Add a note about photos
+      msg += '%0A📸 *Photos:* Attached separately (please ask customer)';
+      // Add a note for customer name and phone (already included)
+      // Open WhatsApp
+      const url = `https://wa.me/${phone}?text=${msg}`;
+      window.open(url, '_blank');
+    });
+
+    // Privacy & Terms modals
+    function openModal(m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeModal(m) { m.classList.remove('open'); document.body.style.overflow = ''; }
+    document.getElementById('privacyBtn').addEventListener('click', () => openModal(document.getElementById('privacyModal')));
+    document.getElementById('termsBtn').addEventListener('click', () => openModal(document.getElementById('termsModal')));
+    document.getElementById('privacyClose').addEventListener('click', () => closeModal(document.getElementById('privacyModal')));
+    document.getElementById('termsClose').addEventListener('click', () => closeModal(document.getElementById('termsModal')));
+    document.getElementById('privacyModal').addEventListener('click', (e) => { if(e.target===e.currentTarget) closeModal(e.currentTarget); });
+    document.getElementById('termsModal').addEventListener('click', (e) => { if(e.target===e.currentTarget) closeModal(e.currentTarget); });
+  })();
+</script>
+</body>
+</html>

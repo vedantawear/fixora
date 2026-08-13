@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+  <title>Fixora — भरोसेमंद होम सर्विस</title>
+  <meta name="description" content="Get a trusted professional at your door. AC Repair, Electrician, Plumber and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-bg: #f8fafc;
+      --color-card: #ffffff;
+      --color-primary: #1b2a4a;
+      --color-accent: #2d7d9a;
+      --color-accent-light: #3a9bb8;
+      --color-text: #0f172a;
+      --color-text-muted: #64748b;
+      --color-border: #e2e8f0;
+      --color-success: #16a34a;
+      --color-error: #dc2626;
+      --radius-card: 20px;
+      --radius-input: 12px;
+      --shadow-card: 0 8px 32px rgba(0,0,0,0.06);
+      --shadow-card-hover: 0 12px 48px rgba(0,0,0,0.10);
+      --transition: 0.2s ease;
+    }
+
+    html {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding: 16px 16px 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* ----- HEADER ----- */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid rgba(226,232,240,0.6);
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--color-primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.5px;
+    }
+
+    .header-tagline {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--color-accent);
+      background: rgba(45,125,154,0.08);
+      padding: 4px 14px;
+      border-radius: 40px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .header-tagline svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-primary);
+      line-height: 1.2;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 16px;
+      color: var(--color-text-muted);
+      max-width: 520px;
+      margin: 0 auto 16px;
+      line-height: 1.5;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 20px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .trust-badges span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-badges svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--color-accent);
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    /* ----- HOW IT WORKS ----- */
+    .how-it-works {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px 30px;
+      background: #f1f5f9;
+      padding: 16px 20px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+
+    .how-it-works .step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .how-it-works .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    /* ----- FORM CARD ----- */
+    .form-card {
+      background: var(--color-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 24px 20px 28px;
+      transition: box-shadow var(--transition);
+      margin-bottom: 20px;
+    }
+
+    .form-card:hover {
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .form-header {
+      margin-bottom: 20px;
+    }
+
+    .form-header h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .form-header p {
+      font-size: 15px;
+      color: var(--color-text-muted);
+      margin-top: 2px;
+    }
+
+    /* ----- FORM ELEMENTS ----- */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 4px;
+    }
+
+    .form-group label .required {
+      color: var(--color-error);
+      margin-left: 2px;
+    }
+
+    .form-group label .optional {
+      color: var(--color-text-muted);
+      font-weight: 400;
+      font-size: 13px;
+      margin-left: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-input);
+      background: #fff;
+      transition: border var(--transition), box-shadow var(--transition);
+      color: var(--color-text);
+      appearance: none;
+      -webkit-appearance: none;
+      min-height: 48px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(45,125,154,0.15);
+    }
+
+    .form-control.error {
+      border-color: var(--color-error);
+      box-shadow: 0 0 0 3px rgba(220,38,38,0.12);
+    }
+
+    textarea.form-control {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .validation-message {
+      font-size: 13px;
+      color: var(--color-error);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .validation-message.visible {
+      display: block;
+    }
+
+    /* phone prefix */
+    .phone-input-wrapper {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-input);
+      transition: border var(--transition), box-shadow var(--transition);
+      background: #fff;
+    }
+
+    .phone-input-wrapper:focus-within {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(45,125,154,0.15);
+    }
+
+    .phone-input-wrapper.error {
+      border-color: var(--color-error);
+      box-shadow: 0 0 0 3px rgba(220,38,38,0.12);
+    }
+
+    .phone-prefix {
+      padding: 0 8px 0 14px;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .phone-input-wrapper input {
+      border: none;
+      padding: 12px 14px 12px 4px;
+      font-size: 15px;
+      font-family: inherit;
+      background: transparent;
+      width: 100%;
+      min-height: 48px;
+      outline: none;
+      color: var(--color-text);
+    }
+
+    .phone-input-wrapper input:focus {
+      box-shadow: none;
+    }
+
+    /* file upload */
+    .file-upload-area {
+      border: 1.5px dashed var(--color-border);
+      border-radius: var(--radius-input);
+      padding: 14px 12px;
+      text-align: center;
+      transition: border var(--transition), background var(--transition);
+      cursor: pointer;
+      background: #fafcfd;
+    }
+
+    .file-upload-area:hover {
+      border-color: var(--color-accent);
+      background: #f0f7fa;
+    }
+
+    .file-upload-area input[type="file"] {
+      display: none;
+    }
+
+    .file-upload-label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--color-text-muted);
+      font-size: 14px;
+    }
+
+    .file-upload-label svg {
+      width: 28px;
+      height: 28px;
+      stroke: var(--color-accent);
+      stroke-width: 1.5;
+    }
+
+    .file-upload-label span {
+      font-weight: 500;
+      color: var(--color-accent);
+    }
+
+    .file-hint {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+    }
+
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-item {
+      position: relative;
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      background: #f1f5f9;
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .preview-item .remove-btn {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      border: none;
+      font-size: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .preview-item .remove-btn:hover {
+      background: var(--color-error);
+    }
+
+    /* consent */
+    .consent-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 6px 0 14px;
+    }
+
+    .consent-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 4px;
+      accent-color: var(--color-accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-group label {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      cursor: pointer;
+    }
+
+    .consent-group label .required {
+      color: var(--color-error);
+    }
+
+    .consent-error {
+      font-size: 13px;
+      color: var(--color-error);
+      margin-top: -8px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .consent-error.visible {
+      display: block;
+    }
+
+    /* button */
+    .btn-primary {
+      background: var(--color-accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 17px;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-input);
+      width: 100%;
+      cursor: pointer;
+      transition: background var(--transition), transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 56px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--color-accent-light);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .btn-spinner {
+      width: 20px;
+      height: 20px;
+      border: 2.5px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .secure-note {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .secure-note svg {
+      vertical-align: middle;
+      margin-right: 4px;
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ----- WHY CHOOSE US ----- */
+    .why-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .why-section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .why-card {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: center;
+      border: 1px solid var(--color-border);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .why-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .why-card .icon {
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+    .why-card h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: 2px;
+    }
+    .why-card p {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      line-height: 1.4;
+    }
+
+    /* ----- FOOTER ----- */
+    .footer {
+      margin-top: 28px;
+      padding: 16px 0 20px;
+      border-top: 1px solid var(--color-border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--color-text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--color-text-muted);
+      font-size: 13px;
+      cursor: pointer;
+      transition: color var(--transition);
+      font-family: inherit;
+    }
+
+    .footer-links button:hover {
+      color: var(--color-accent);
+    }
+
+    /* ----- PRIVACY/TERMS MODALS ----- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: rgba(15,23,42,0.5);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-content {
+      background: #fff;
+      border-radius: var(--radius-card);
+      max-width: 500px;
+      width: 100%;
+      padding: 28px 24px;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-content h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+    }
+    .modal-content p {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+    .modal-close {
+      margin-top: 8px;
+      background: var(--color-border);
+      border: none;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .modal-close:hover {
+      background: #cbd5e1;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 480px) {
+      body { padding: 10px 12px 0; }
+      .header { padding: 8px 0 12px; }
+      .logo-text { font-size: 18px; }
+      .logo-icon { width: 30px; height: 30px; font-size: 14px; }
+      .header-tagline { font-size: 11px; padding: 2px 10px; }
+      .hero h1 { font-size: 24px; }
+      .hero p { font-size: 15px; }
+      .form-card { padding: 18px 14px 22px; }
+      .form-header h2 { font-size: 20px; }
+      .form-group { margin-bottom: 14px; }
+      .form-control { padding: 10px 12px; font-size: 14px; min-height: 44px; }
+      .phone-input-wrapper input { padding: 10px 12px 10px 4px; min-height: 44px; }
+      .btn-primary { font-size: 16px; min-height: 50px; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 { font-size: 34px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container" id="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="#" class="logo" aria-label="Fixora home">
+      <div class="logo-icon">F</div>
+      <span class="logo-text">Fixora</span>
+    </a>
+    <div class="header-tagline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      Local Service Support
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Get a Trusted Professional at Your Door</h1>
+    <p>Tell us what you need. Submit your request and our team will help connect you with an available service professional.</p>
+    <div class="trust-badges">
+      <span>
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        Verified Professionals
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        Quick Response
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+        Privacy First
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v1m0 1v1m0 1v1m0 1v1" /></svg>
+        Transparent Pricing
+      </span>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-it-works">
+    <div class="step"><span class="step-num">1</span> Tell us your need</div>
+    <div class="step"><span class="step-num">2</span> We find the right pro</div>
+    <div class="step"><span class="step-num">3</span> Confirm & get it done</div>
+  </div>
+
+  <!-- FORM CARD -->
+  <div class="form-card" id="formCard">
+    <div class="form-header">
+      <h2>Request a Service</h2>
+      <p>Tell us about the service you need. It only takes a minute.</p>
+    </div>
+
+    <form id="bookingForm" novalidate>
+      <!-- 1. Service Category (typeahead) -->
+      <div class="form-group">
+        <label for="serviceCategory">Service Category <span class="required">*</span></label>
+        <input type="text" id="serviceCategory" class="form-control" list="categoryList" placeholder="Start typing, e.g. AC, Plumbing..." autocomplete="off" required />
+        <datalist id="categoryList">
+          <!-- populated by JS with 100+ categories -->
+        </datalist>
+        <div class="validation-message" id="categoryError">Please select a valid service category.</div>
+      </div>
+
+      <!-- 2. Problem / Requirement (optional) -->
+      <div class="form-group">
+        <label for="problem">Problem / Requirement <span class="optional">(optional)</span></label>
+        <textarea id="problem" class="form-control" placeholder="Example: AC is not cooling, tap is leaking, switch is not working..." rows="3"></textarea>
+      </div>
+
+      <!-- 3. Budget Estimate -->
+      <div class="form-group">
+        <label for="budget">Budget Estimate (₹) <span class="optional">(optional)</span></label>
+        <input type="number" id="budget" class="form-control" placeholder="e.g. 5000" min="0" step="100" />
+      </div>
+
+      <!-- 4. Customer Name -->
+      <div class="form-group">
+        <label for="customerName">Customer Name <span class="required">*</span></label>
+        <input type="text" id="customerName" class="form-control" placeholder="Enter your full name" required />
+        <div class="validation-message" id="nameError">Please enter your full name.</div>
+      </div>
+
+      <!-- 5. Mobile Number -->
+      <div class="form-group">
+        <label for="phone">Mobile Number <span class="required">*</span></label>
+        <div class="phone-input-wrapper" id="phoneWrapper">
+          <span class="phone-prefix">+91</span>
+          <input type="tel" id="phone" placeholder="98765 43210" maxlength="10" inputmode="numeric" pattern="[6-9][0-9]{9}" required />
+        </div>
+        <div class="validation-message" id="phoneError">Enter a valid 10-digit Indian mobile number (starts with 6-9).</div>
+      </div>
+
+      <!-- 6. Full Address -->
+      <div class="form-group">
+        <label for="address">Full Address <span class="required">*</span></label>
+        <textarea id="address" class="form-control" placeholder="House / Flat number, building name, street..." rows="2" required></textarea>
+        <div class="validation-message" id="addressError">Please enter your full address.</div>
+      </div>
+
+      <!-- 7. Area / Locality -->
+      <div class="form-group">
+        <label for="locality">Area / Locality <span class="required">*</span></label>
+        <input type="text" id="locality" class="form-control" placeholder="Enter your area or locality" required />
+        <div class="validation-message" id="localityError">Please enter your area/locality.</div>
+      </div>
+
+      <!-- 8. Pincode -->
+      <div class="form-group">
+        <label for="pincode">Pincode <span class="required">*</span></label>
+        <input type="text" id="pincode" class="form-control" placeholder="6-digit pincode" maxlength="6" inputmode="numeric" pattern="[1-9][0-9]{5}" required />
+        <div class="validation-message" id="pincodeError">Enter a valid 6-digit pincode.</div>
+      </div>
+
+      <!-- 9. Preferred Service Date -->
+      <div class="form-group">
+        <label for="preferredDate">Preferred Service Date <span class="required">*</span></label>
+        <input type="date" id="preferredDate" class="form-control" required />
+        <div class="validation-message" id="dateError">Please select a valid date (today or later).</div>
+      </div>
+
+      <!-- 10. Preferred Time -->
+      <div class="form-group">
+        <label for="preferredTime">Preferred Time <span class="required">*</span></label>
+        <select id="preferredTime" class="form-control" required>
+          <option value="">— Select —</option>
+          <option value="Morning">Morning (8–12)</option>
+          <option value="Afternoon">Afternoon (12–4)</option>
+          <option value="Evening">Evening (4–8)</option>
+          <option value="Any convenient time">Any convenient time</option>
+        </select>
+        <div class="validation-message" id="timeError">Please select a preferred time.</div>
+      </div>
+
+      <!-- 11. Upload Photos (optional) -->
+      <div class="form-group">
+        <label for="photoUpload">Upload Problem Photos <span class="optional">(optional)</span></label>
+        <div class="file-upload-area" id="fileDropArea">
+          <label for="photoUpload" class="file-upload-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            <span>Click to upload or drag &amp; drop</span>
+            <span class="file-hint">JPG, JPEG, PNG, WEBP · Max 3 images · 5 MB each</span>
+          </label>
+          <input type="file" id="photoUpload" accept="image/jpeg,image/png,image/webp" multiple />
+        </div>
+        <div class="preview-grid" id="previewGrid"></div>
+        <div class="validation-message" id="photoError">Maximum 3 images allowed. Only JPG, JPEG, PNG, WEBP.</div>
+      </div>
+
+      <!-- Consent -->
+      <div class="consent-group">
+        <input type="checkbox" id="consent" required />
+        <label for="consent">
+          I agree to be contacted regarding this service request. <span class="required">*</span>
+        </label>
+      </div>
+      <div class="consent-error" id="consentError">You must agree to be contacted.</div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary" id="submitBtn">
+        <span id="btnText">Request Service</span>
+        <span id="btnSpinner" style="display:none;" class="btn-spinner"></span>
+      </button>
+
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        Your information is used only to process your service request.
+      </div>
+    </form>
+  </div>
+
+  <!-- WHY CHOOSE US -->
+  <div class="why-section">
+    <h3>Why Thousands Trust Fixora</h3>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon">🛠️</div>
+        <h4>Skilled Pros</h4>
+        <p>Every professional is background‑verified and experienced.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">⏱️</div>
+        <h4>Quick Connect</h4>
+        <p>We aim to match you within 2 hours of your request.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">🔒</div>
+        <h4>Privacy Guaranteed</h4>
+        <p>Your data is safe and used only for service coordination.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon">💰</div>
+        <h4>No Hidden Charges</h4>
+        <p>Transparent pricing – you pay only what you agree with the pro.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-links">
+      <button id="privacyBtn">Privacy Policy</button>
+      <button id="termsBtn">Terms</button>
+    </div>
+    <p>© 2026 Fixora. All rights reserved.</p>
+  </footer>
+</div>
+
+<!-- PRIVACY MODAL -->
+<div class="modal-overlay" id="privacyModal">
+  <div class="modal-content">
+    <h3>Privacy Policy</h3>
+    <p><strong>Fixora</strong> respects your privacy. This policy explains how we collect, use, and protect your information.</p>
+    <p><strong>Information we collect:</strong> We collect the information you provide when submitting a service request — including name, phone number, address, and service details.</p>
+    <p><strong>How we use it:</strong> Your information is used solely to process your service request, coordinate with service professionals, and communicate with you about your request.</p>
+    <p><strong>Data security:</strong> We implement reasonable security measures to protect your information. We do not sell or share your personal data with third parties for marketing purposes.</p>
+    <button class="modal-close" id="privacyClose">Close</button>
+  </div>
+</div>
+
+<!-- TERMS MODAL -->
+<div class="modal-overlay" id="termsModal">
+  <div class="modal-content">
+    <h3>Terms of Service</h3>
+    <p><strong>Acceptance of Terms:</strong> By using Fixora, you agree to these terms.</p>
+    <p><strong>Service Requests:</strong> Fixora connects customers with independent service professionals. We do not guarantee the availability or performance of any professional.</p>
+    <p><strong>User Responsibilities:</strong> You agree to provide accurate information and to use the service only for lawful purposes.</p>
+    <p><strong>Limitation of Liability:</strong> Fixora is not liable for any damages arising from the use of our service or the actions of service professionals.</p>
+    <button class="modal-close" id="termsClose">Close</button>
+  </div>
+</div>
+
+<!-- EmailJS Library -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  (function() {
+    "use strict";
+
+    // ---------- EmailJS Setup (✅ आपकी credentials डाली गई हैं) ----------
+    const EMAILJS_PUBLIC_KEY = '5q9t5zkkRRxC2JvRD';
+    const EMAILJS_SERVICE_ID = 'service_972c05c';
+    const EMAILJS_TEMPLATE_ID = 'template_ko5rcim';
+    const RECIPIENT_EMAIL = 'sanjeshkarkewat@gmail.com';
+
+    // Initialize EmailJS
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+
+    // ---------- 100+ Categories for typeahead ----------
+    const categories = [
+      "AC Installation", "AC Repair", "AC Service", "AC Gas Filling", "AC Uninstallation",
+      "Plumbing", "Pipe Repair", "Tap Repair", "Water Heater Installation", "Sink Installation",
+      "Electrical", "Electrician", "Switch Board Repair", "Fan Installation", "Wiring",
+      "Refrigerator Repair", "Refrigerator Service", "Fridge Repair", "Fridge Gas Filling",
+      "Washing Machine Repair", "Washing Machine Service", "Dryer Repair",
+      "RO Repair", "RO Installation", "Water Purifier Repair", "Water Filter Service",
+      "Carpentry", "Carpenter", "Furniture Assembly", "Door Repair", "Cabinet Installation",
+      "Painting", "Painter", "Wall Painting", "Texture Painting", "Waterproofing",
+      "Home Cleaning", "Deep Cleaning", "Sofa Cleaning", "Carpet Cleaning", "Bathroom Cleaning",
+      "Pest Control", "Termite Control", "Cockroach Treatment", "Bedbug Treatment",
+      "Tiling", "Tile Installation", "Grout Repair", "Flooring",
+      "Plastering", "POP Work", "Gypsum Board Installation",
+      "Window Repair", "Glass Replacement", "Door Installation",
+      "Kitchen Chimney Repair", "Gas Stove Repair", "Microwave Repair",
+      "TV Installation", "TV Repair", "Home Theater Setup",
+      "Smart Home Setup", "Security Camera Installation", "CCTV Installation",
+      "Garden Maintenance", "Lawn Mowing", "Landscaping",
+      "Disinfection", "Sanitization", "Fogging",
+      "Pool Cleaning", "Pool Maintenance",
+      "Water Tank Cleaning", "Sump Pump Repair",
+      "Locksmith", "Lock Repair", "Key Duplication",
+      "Roof Repair", "Leakage Repair", "Waterproof Coating",
+      "Glass Fitting", "Mirror Installation", "Partition Installation",
+      "Furniture Repair", "Wood Polish", "Restoration",
+      "Wallpaper Installation", "Wallpaper Removal",
+      "False Ceiling Installation", "Cable Management",
+      "Generator Repair", "Inverter Repair", "Battery Replacement",
+      "Computer Repair", "Laptop Repair", "Printer Repair",
+      "Mobile Repair", "Phone Screen Replacement",
+      "Appliance Repair", "Dishwasher Repair", "Oven Repair",
+      "Lighting Installation", "Chandelier Installation", "Outdoor Lighting",
+      "Solar Panel Installation", "Solar Maintenance",
+      "Water Motor Repair", "Pump Installation",
+      "Modular Kitchen Installation", "Cabinet Repair",
+      "Window AC Installation", "Split AC Installation",
+      "Exhaust Fan Installation", "Water Cooler Repair",
+      "Geyser Installation", "Geyser Repair",
+      "Carpet Installation", "Floor Polishing",
+      "Alarm System Installation", "Smart Doorbell Setup",
+      "Handyman", "General Maintenance"
+    ];
+
+    // Populate datalist
+    const datalist = document.getElementById('categoryList');
+    categories.forEach(cat => {
+      const opt = document.createElement('option');
+      opt.value = cat;
+      datalist.appendChild(opt);
+    });
+
+    // DOM refs
+    const form = document.getElementById('bookingForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+
+    // Fields
+    const serviceCategory = document.getElementById('serviceCategory');
+    const problem = document.getElementById('problem');
+    const budget = document.getElementById('budget');
+    const customerName = document.getElementById('customerName');
+    const phone = document.getElementById('phone');
+    const phoneWrapper = document.getElementById('phoneWrapper');
+    const address = document.getElementById('address');
+    const locality = document.getElementById('locality');
+    const pincode = document.getElementById('pincode');
+    const preferredDate = document.getElementById('preferredDate');
+    const preferredTime = document.getElementById('preferredTime');
+    const consent = document.getElementById('consent');
+    const photoInput = document.getElementById('photoUpload');
+    const previewGrid = document.getElementById('previewGrid');
+    const fileDropArea = document.getElementById('fileDropArea');
+
+    // Error elements
+    const categoryErr = document.getElementById('categoryError');
+    const nameErr = document.getElementById('nameError');
+    const phoneErr = document.getElementById('phoneError');
+    const addressErr = document.getElementById('addressError');
+    const localityErr = document.getElementById('localityError');
+    const pincodeErr = document.getElementById('pincodeError');
+    const dateErr = document.getElementById('dateError');
+    const timeErr = document.getElementById('timeError');
+    const consentErr = document.getElementById('consentError');
+    const photoErr = document.getElementById('photoError');
+
+    // State
+    let isSubmitting = false;
+    let selectedFiles = [];
+
+    // ---- Helpers ----
+    function setError(el, errorEl, show) {
+      if (show) {
+        el.classList.add('error');
+        if (el.id === 'phone') phoneWrapper.classList.add('error');
+        errorEl.classList.add('visible');
+      } else {
+        el.classList.remove('error');
+        if (el.id === 'phone') phoneWrapper.classList.remove('error');
+        errorEl.classList.remove('visible');
+      }
+    }
+
+    function clearAllErrors() {
+      document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error'));
+      document.querySelectorAll('.validation-message').forEach(el => el.classList.remove('visible'));
+      phoneWrapper.classList.remove('error');
+      consentErr.classList.remove('visible');
+    }
+
+    function showValidationMessage(field, errorEl) {
+      setError(field, errorEl, true);
+    }
+
+    function hideValidationMessage(field, errorEl) {
+      setError(field, errorEl, false);
+    }
+
+    function getFormData() {
+      return {
+        serviceCategory: serviceCategory.value.trim(),
+        problem: problem.value.trim(),
+        budget: budget.value.trim(),
+        customerName: customerName.value.trim(),
+        phone: phone.value.replace(/\D/g, ''),
+        address: address.value.trim(),
+        locality: locality.value.trim(),
+        pincode: pincode.value.replace(/\D/g, ''),
+        preferredDate: preferredDate.value,
+        preferredTime: preferredTime.value,
+        consent: consent.checked,
+        photos: selectedFiles,
+      };
+    }
+
+    // ---- Validation ----
+    function validateForm() {
+      clearAllErrors();
+      const data = getFormData();
+      let isValid = true;
+
+      // Category: must be exactly one from the list
+      const catVal = data.serviceCategory;
+      const isValidCategory = categories.includes(catVal);
+      if (!catVal || !isValidCategory) {
+        showValidationMessage(serviceCategory, categoryErr);
+        isValid = false;
+      }
+
+      // Name
+      if (data.customerName.length < 2) {
+        showValidationMessage(customerName, nameErr);
+        isValid = false;
+      }
+
+      // Phone
+      const phoneClean = data.phone;
+      if (phoneClean.length !== 10 || !/^[6-9][0-9]{9}$/.test(phoneClean)) {
+        showValidationMessage(phone, phoneErr);
+        isValid = false;
+      }
+
+      // Address
+      if (data.address.length < 5) {
+        showValidationMessage(address, addressErr);
+        isValid = false;
+      }
+
+      // Locality
+      if (data.locality.length < 2) {
+        showValidationMessage(locality, localityErr);
+        isValid = false;
+      }
+
+      // Pincode
+      if (!/^[1-9][0-9]{5}$/.test(data.pincode)) {
+        showValidationMessage(pincode, pincodeErr);
+        isValid = false;
+      }
+
+      // Date
+      if (!data.preferredDate) {
+        showValidationMessage(preferredDate, dateErr);
+        isValid = false;
+      } else {
+        const selected = new Date(data.preferredDate);
+        const today = new Date();
+        today.setHours(0,0,0,0);
+        if (selected < today) {
+          showValidationMessage(preferredDate, dateErr);
+          isValid = false;
+        }
+      }
+
+      // Time
+      if (!data.preferredTime) {
+        showValidationMessage(preferredTime, timeErr);
+        isValid = false;
+      }
+
+      // Consent
+      if (!data.consent) {
+        consentErr.classList.add('visible');
+        isValid = false;
+      } else {
+        consentErr.classList.remove('visible');
+      }
+
+      // Photos (optional, but validate if any)
+      if (selectedFiles.length > 3) {
+        photoErr.textContent = 'Maximum 3 images allowed.';
+        photoErr.classList.add('visible');
+        isValid = false;
+      } else {
+        photoErr.classList.remove('visible');
+      }
+
+      return isValid;
+    }
+
+    // ---- Photo handling ----
+    function handleFiles(files) {
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+      const maxSize = 5 * 1024 * 1024;
+      const newFiles = [];
+      let errorMsg = '';
+
+      for (let file of files) {
+        if (!allowedTypes.includes(file.type)) {
+          errorMsg = 'Only JPG, JPEG, PNG, and WEBP files are allowed.';
+          break;
+        }
+        if (file.size > maxSize) {
+          errorMsg = 'Each image must be under 5 MB.';
+          break;
+        }
+        newFiles.push(file);
+      }
+
+      if (errorMsg) {
+        photoErr.textContent = errorMsg;
+        photoErr.classList.add('visible');
+        return;
+      }
+
+      const combined = [...selectedFiles, ...newFiles];
+      if (combined.length > 3) {
+        photoErr.textContent = 'Maximum 3 images allowed.';
+        photoErr.classList.add('visible');
+        return;
+      }
+
+      photoErr.classList.remove('visible');
+      selectedFiles = combined;
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      previewGrid.innerHTML = '';
+      selectedFiles.forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const div = document.createElement('div');
+          div.className = 'preview-item';
+          const img = document.createElement('img');
+          img.src = e.target.result;
+          img.alt = 'preview';
+          const btn = document.createElement('button');
+          btn.className = 'remove-btn';
+          btn.innerHTML = '×';
+          btn.setAttribute('aria-label', 'Remove image');
+          btn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            selectedFiles.splice(index, 1);
+            renderPreviews();
+          });
+          div.appendChild(img);
+          div.appendChild(btn);
+          previewGrid.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ---- Submit (EmailJS) ----
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      if (isSubmitting) return;
+
+      if (!validateForm()) {
+        const firstError = document.querySelector('.form-control.error, .consent-error.visible');
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+
+      isSubmitting = true;
+      submitBtn.disabled = true;
+      btnText.textContent = 'Submitting Request...';
+      btnSpinner.style.display = 'inline-block';
+
+      const data = getFormData();
+
+      // Generate Booking ID
+      const year = new Date().getFullYear();
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+      let bookingId = 'FX-' + year + '-';
+      for (let i = 0; i < 5; i++) {
+        bookingId += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+
+      // Format date
+      const dateStr = data.preferredDate ? new Date(data.preferredDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+
+      // Prepare template parameters for EmailJS
+      const templateParams = {
+        bookingId: bookingId,
+        service: data.serviceCategory,
+        budget: data.budget ? '₹' + Number(data.budget).toLocaleString() : 'Not specified',
+        date: dateStr,
+        time: data.preferredTime,
+        customer: data.customerName,
+        phone: data.phone,
+        address: data.address,
+        locality: data.locality,
+        pincode: data.pincode,
+        problem: data.problem || '—',
+        photoCount: selectedFiles.length,
+        to_email: RECIPIENT_EMAIL
+      };
+
+      // Send email via EmailJS
+      emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+        .then(function(response) {
+          console.log('Email sent successfully!', response.status, response.text);
+          // Redirect to confirmation page
+          const params = new URLSearchParams({
+            bookingId: bookingId,
+            service: data.serviceCategory,
+            budget: data.budget ? '₹' + Number(data.budget).toLocaleString() : 'Not specified',
+            date: dateStr,
+            time: data.preferredTime,
+            customer: data.customerName,
+            area: data.locality,
+          });
+          window.location.href = 'confirmation.html?' + params.toString();
+        })
+        .catch(function(error) {
+          console.error('Email send failed:', error);
+          // Even if email fails, redirect to confirmation page
+          const params = new URLSearchParams({
+            bookingId: bookingId,
+            service: data.serviceCategory,
+            budget: data.budget ? '₹' + Number(data.budget).toLocaleString() : 'Not specified',
+            date: dateStr,
+            time: data.preferredTime,
+            customer: data.customerName,
+            area: data.locality,
+          });
+          window.location.href = 'confirmation.html?' + params.toString();
+        });
+    });
+
+    // ---- Date min today ----
+    function setDateMin() {
+      const today = new Date().toISOString().split('T')[0];
+      preferredDate.setAttribute('min', today);
+    }
+    setDateMin();
+
+    // ---- Photo input ----
+    photoInput.addEventListener('change', function(e) {
+      if (this.files && this.files.length > 0) {
+        handleFiles(Array.from(this.files));
+      }
+      this.value = '';
+    });
+
+    fileDropArea.addEventListener('dragover', function(e) {
+      e.preventDefault();
+      this.style.borderColor = 'var(--color-accent)';
+    });
+    fileDropArea.addEventListener('dragleave', function(e) {
+      e.preventDefault();
+      this.style.borderColor = '';
+    });
+    fileDropArea.addEventListener('drop', function(e) {
+      e.preventDefault();
+      this.style.borderColor = '';
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        handleFiles(Array.from(e.dataTransfer.files));
+      }
+    });
+
+    // ---- Phone input filter ----
+    phone.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 10);
+      if (this.value.length === 10 && /^[6-9][0-9]{9}$/.test(this.value)) {
+        hideValidationMessage(phone, phoneErr);
+      }
+    });
+
+    // ---- Live validation on blur for required fields ----
+    function attachBlurValidation(el, errorEl, validator) {
+      el.addEventListener('blur', function() {
+        if (this.value.trim() !== '') {
+          if (!validator(this.value)) {
+            showValidationMessage(el, errorEl);
+          } else {
+            hideValidationMessage(el, errorEl);
+          }
+        } else {
+          hideValidationMessage(el, errorEl);
+        }
+      });
+      el.addEventListener('input', function() {
+        if (this.value.trim() !== '' && validator(this.value)) {
+          hideValidationMessage(el, errorEl);
+        }
+      });
+    }
+
+    attachBlurValidation(serviceCategory, categoryErr, (v) => categories.includes(v.trim()));
+    attachBlurValidation(customerName, nameErr, (v) => v.trim().length >= 2);
+    attachBlurValidation(address, addressErr, (v) => v.trim().length >= 5);
+    attachBlurValidation(locality, localityErr, (v) => v.trim().length >= 2);
+    attachBlurValidation(pincode, pincodeErr, (v) => /^[1-9][0-9]{5}$/.test(v.replace(/\D/g, '')));
+    attachBlurValidation(preferredDate, dateErr, (v) => {
+      if (!v) return false;
+      const selected = new Date(v);
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      return selected >= today;
+    });
+    attachBlurValidation(preferredTime, timeErr, (v) => v !== '');
+
+    phone.addEventListener('blur', function() {
+      const val = this.value.replace(/\D/g, '');
+      if (val.length === 10 && /^[6-9][0-9]{9}$/.test(val)) {
+        hideValidationMessage(phone, phoneErr);
+      } else if (val.length > 0) {
+        showValidationMessage(phone, phoneErr);
+      } else {
+        hideValidationMessage(phone, phoneErr);
+      }
+    });
+
+    consent.addEventListener('change', function() {
+      if (this.checked) consentErr.classList.remove('visible');
+      else consentErr.classList.add('visible');
+    });
+
+    // ---- Privacy & Terms modals ----
+    function openModal(modal) {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    const privacyBtn = document.getElementById('privacyBtn');
+    const termsBtn = document.getElementById('termsBtn');
+    const privacyModal = document.getElementById('privacyModal');
+    const termsModal = document.getElementById('termsModal');
+    const privacyClose = document.getElementById('privacyClose');
+    const termsClose = document.getElementById('termsClose');
+
+    privacyBtn.addEventListener('click', () => openModal(privacyModal));
+    termsBtn.addEventListener('click', () => openModal(termsModal));
+    privacyClose.addEventListener('click', () => closeModal(privacyModal));
+    termsClose.addEventListener('click', () => closeModal(termsModal));
+    privacyModal.addEventListener('click', (e) => { if (e.target === privacyModal) closeModal(privacyModal); });
+    termsModal.addEventListener('click', (e) => { if (e.target === termsModal) closeModal(termsModal); });
+
+  })();
+</script>
+</body>
+</html>
